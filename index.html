@@ -1,13 +1,111 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ky">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kalam - канцтовар онлайн магазини</title>
+  <link rel="preconnect" href="https://images.unsplash.com">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <script src="script.js"></script>
-    
+  <header class="topbar">
+    <a class="brand" href="#home" aria-label="Kalam">
+      <span class="brand-mark">k</span>
+      <span>
+        <strong>kalam</strong>
+        <small data-i18n="brandLine">Канцтовар онлайн магазини</small>
+      </span>
+    </a>
+
+    <nav class="nav" aria-label="Main navigation">
+      <a href="#catalog" data-i18n="navCatalog">Каталог</a>
+      <a href="#delivery" data-i18n="navDelivery">Жеткирүү</a>
+      <a href="#contacts" data-i18n="navContacts">Байланыш</a>
+    </nav>
+
+    <div class="header-actions">
+      <button class="lang-switch" id="langSwitch" type="button" aria-label="Change language">RU</button>
+      <button class="cart-button" id="cartOpen" type="button" aria-label="Open cart">
+        <span>🛒</span>
+        <b id="cartCount">0</b>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-copy">
+        <p class="eyebrow" data-i18n="eyebrow">Мектепке, кеңсеге, чыгармачылыкка</p>
+        <h1 data-i18n="heroTitle">kalam - канцтоварды оңой тандап заказ кыл</h1>
+        <p data-i18n="heroText">Дептер, калем, маркер, папка жана кеңсе буюмдары. Себетке кошуп, байланыш аркылуу заказды тактап аласың.</p>
+        <div class="hero-actions">
+          <a class="primary-link" href="#catalog" data-i18n="shopNow">Каталогду көрүү</a>
+          <a class="ghost-link" href="tel:+996550559730" data-i18n="callUs">Чалуу</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="toolbar" aria-label="Catalog tools">
+      <label class="search">
+        <span data-i18n="searchLabel">Издөө</span>
+        <input id="searchInput" type="search" data-i18n-placeholder="searchPlaceholder" placeholder="Мисалы: дептер">
+      </label>
+      <div class="category-tabs" id="categoryTabs"></div>
+    </section>
+
+    <section class="catalog-section" id="catalog">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow" data-i18n="catalogEyebrow">Каталог</p>
+          <h2 data-i18n="catalogTitle">Популярдуу канцтоварлар</h2>
+        </div>
+        <p id="resultCount"></p>
+      </div>
+      <div class="product-grid" id="productGrid"></div>
+    </section>
+
+    <section class="info-band" id="delivery">
+      <div>
+        <h2 data-i18n="deliveryTitle">Жеткирүү жана заказ</h2>
+        <p data-i18n="deliveryText">Азырынча бул демо магазин: себет даяр болот, андан кийин WhatsApp же телефон аркылуу заказды жөнөтө аласың. Кийин төлөм, админ панель, товар кошуу сыяктуу бөлүктөрдү кеңейтүүгө болот.</p>
+      </div>
+      <div class="steps">
+        <span data-i18n="step1">1. Товар танда</span>
+        <span data-i18n="step2">2. Себетке кош</span>
+        <span data-i18n="step3">3. Заказды жөнөт</span>
+      </div>
+    </section>
+
+    <section class="contacts" id="contacts">
+      <div>
+        <p class="eyebrow" data-i18n="contactsEyebrow">Байланыш</p>
+        <h2 data-i18n="contactsTitle">Kalam менен байланыш</h2>
+      </div>
+      <div class="contact-links">
+        <a href="tel:+996550559730">0550 559 730</a>
+        <a href="https://wa.me/996550559730" target="_blank" rel="noreferrer">WhatsApp</a>
+        <a href="mailto:kalam@example.com">kalam@example.com</a>
+      </div>
+    </section>
+  </main>
+
+  <aside class="cart-drawer" id="cartDrawer" aria-hidden="true">
+    <div class="cart-panel">
+      <div class="cart-head">
+        <h2 data-i18n="cartTitle">Себет</h2>
+        <button id="cartClose" type="button" aria-label="Close cart">×</button>
+      </div>
+      <div class="cart-items" id="cartItems"></div>
+      <div class="cart-footer">
+        <div class="total-row">
+          <span data-i18n="total">Жалпы</span>
+          <strong id="cartTotal">0 сом</strong>
+        </div>
+        <a class="checkout" id="checkoutLink" href="#" target="_blank" rel="noreferrer" data-i18n="checkout">WhatsApp аркылуу заказ берүү</a>
+      </div>
+    </div>
+  </aside>
+
+  <script src="script.js"></script>
 </body>
 </html>
