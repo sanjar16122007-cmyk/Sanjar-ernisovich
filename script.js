@@ -205,9 +205,19 @@ const translations = {
 };
 
 let lang = localStorage.getItem("kalamLang") || "ky";
+if (!translations[lang]) {
+  lang = "ky";
+  localStorage.setItem("kalamLang", lang);
+}
 let activeCategory = "all";
 let searchTerm = "";
-let cart = JSON.parse(localStorage.getItem("kalamCart") || "[]");
+let cart = [];
+try {
+  const savedCart = JSON.parse(localStorage.getItem("kalamCart") || "[]");
+  cart = Array.isArray(savedCart) ? savedCart : [];
+} catch {
+  localStorage.removeItem("kalamCart");
+}
 
 const productGrid = document.getElementById("productGrid");
 const categoryTabs = document.getElementById("categoryTabs");
